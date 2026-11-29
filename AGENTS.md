@@ -1,25 +1,43 @@
-# RosterLog Site — Instrucciones para agentes de IA
+# RosterLog Site — Reglas para agentes de IA
 
-Sitio público rosterlog.app (HTML estático en GitHub Pages: se publica al hacer
-push a `main`). Para **cualquier** agente y para personas. Las reglas generales
-del proyecto están en `../rosterlog-ios/AGENTS.md`.
+Sitio público rosterlog.app (HTML estático en GitHub Pages; se publica al hacer
+push a `main`), para cualquier agente y para personas. Las reglas generales
+están en `../rosterlog-ios/AGENTS.md`.
 
-## 🚦 Flujo de trabajo (obligatorio, desde el 28-nov-2026)
+## 👤 Con quién trabajas
 
-Detalle en `../rosterlog-ios/docs/flujo-de-trabajo.md`. Lo mínimo:
+El dueño del proyecto es piloto, no programador. Explícale en español MX
+sencillo, corto pero concreto, sin jerga; más detalle solo si lo pide. Con
+varias opciones, marca la mejor con «(Recomendada)» y di por qué. Cierra cada
+respuesta con el estado: terminado, sigue en segundo plano o pendiente (qué
+falta y si le toca a él).
 
-1. **Al empezar:** corre `../rosterlog-ios/scripts/estado.sh` y lee
-   `../rosterlog-ios/docs/EN-CURSO.md`.
-2. **Directo en `main`; cada push publica el sitio.** Revisa la página en local
-   antes de subirla.
-3. **Terminado = en `origin/main` + sin ramas sobrantes + tablero al día.**
-4. **Al final dile a Fernando en una línea** qué publicaste.
+## 🚦 Flujo de trabajo
+
+Detalle en `../rosterlog-ios/docs/flujo-de-trabajo.md`.
+
+1. **Al empezar:** `../rosterlog-ios/scripts/estado.sh` y
+   `../rosterlog-ios/docs/EN-CURSO.md` (un tablero para los 4 repos).
+2. **Directo en `main`; cada push publica el sitio.** Revisa la página en
+   local antes de subirla. Si usas un worktree, se integra con `git merge` y se
+   borra en la misma sesión.
+3. **Commit, push y deploy no piden permiso**; un «deploy» o «adelante» del
+   dueño basta.
+4. **Vista previa antes de implementar** lo que se ve, con el diseño real de la
+   app (del código y las capturas de referencia), nunca inventado. Si pide un
+   cambio a algo que ya vio, vuélveselo a mostrar antes de aplicarlo.
+5. **Terminado = en `origin/main` + sin ramas ni worktrees + tablero al día.**
+6. **El conocimiento va a `../rosterlog-ios/docs/conocimiento/`**, nunca solo a
+   la memoria de un agente.
+7. **Al final, dile al dueño** qué subiste, si ya está en producción, qué tiene
+   que probar él y qué quedó abierto.
 
 ## Reglas del sitio
+
 - **Textos legales:** `privacy.html` y `terms.html` son la versión vigente.
   - Al publicar una versión nueva, la anterior se congela como
-    `privacy-AAAA-MM[x].html` / `terms-AAAA-MM[x].html`, con `noindex` (y
-    `canonical` a la vigente).
+    `privacy-AAAA-MM[x].html` / `terms-AAAA-MM[x].html`, con `noindex` y
+    `canonical` a la vigente.
   - **Nunca se borran:** la app guarda qué versión aceptó cada usuario
     (`config/gates.legalVersion`).
 - Estilos comunes en `assets/shared.css`.
