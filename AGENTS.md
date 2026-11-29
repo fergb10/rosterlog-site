@@ -11,6 +11,8 @@ sencillo, corto pero concreto, sin jerga; más detalle solo si lo pide. Con
 varias opciones, marca la mejor con «(Recomendada)» y di por qué. Cierra cada
 respuesta con el estado: terminado, sigue en segundo plano o pendiente (qué
 falta y si le toca a él).
+Al reportar un error: qué está mal y por qué, el fix que propones, cómo está
+hoy y cómo quedaría (con vista previa si se ve), y por qué ese fix lo resuelve.
 Términos de aviación: inicio y fin de jornada (en pantalla, siempre «jornada»);
 nunca «liberación» ni «rotación». Lista:
 `../rosterlog-ios/docs/conocimiento/terminologia-aviacion.md`.
