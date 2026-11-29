@@ -11,6 +11,9 @@ sencillo, corto pero concreto, sin jerga; más detalle solo si lo pide. Con
 varias opciones, marca la mejor con «(Recomendada)» y di por qué. Cierra cada
 respuesta con el estado: terminado, sigue en segundo plano o pendiente (qué
 falta y si le toca a él).
+Términos de aviación: inicio y fin de jornada (en pantalla, siempre «jornada»);
+nunca «liberación» ni «rotación». Lista:
+`../rosterlog-ios/docs/conocimiento/terminologia-aviacion.md`.
 
 ## 🚦 Flujo de trabajo
 
