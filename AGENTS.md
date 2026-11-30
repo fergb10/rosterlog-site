@@ -29,8 +29,9 @@ Detalle en `../rosterlog-ios/docs/flujo-de-trabajo.md`.
 3. **Commit, push y deploy no piden permiso**; un «deploy» o «adelante» del
    dueño basta.
 4. **Vista previa antes de implementar** lo que se ve, con el diseño real de la
-   app (del código y las capturas de referencia), nunca inventado. Si pide un
-   cambio a algo que ya vio, vuélveselo a mostrar antes de aplicarlo.
+   app (del código y las capturas de referencia), nunca inventado, a tamaño real
+   y dentro del marco oficial del aparato (`../rosterlog-ios/tools/marcos-dispositivos/`).
+   Si pide un cambio a algo que ya vio, vuélveselo a mostrar antes de aplicarlo.
 5. **Terminado = en `origin/main` + sin ramas ni worktrees + tablero al día.**
 6. **El conocimiento va a `../rosterlog-ios/docs/conocimiento/`**, nunca solo a
    la memoria de un agente.
