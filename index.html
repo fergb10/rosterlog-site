@@ -128,6 +128,7 @@
             transition: background 0.2s ease;
             letter-spacing: -0.005em;
         }
+        .hero-ctas { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
         .hero-cta:hover { background: var(--accent-hover); }
         .hero-cta svg { width: 18px; height: 18px; fill: white; }
         .hero-sub {
@@ -616,14 +617,17 @@
         </g>
     </svg>
     <div class="container">
-        <div class="hero-badge" data-hero>Disponible para iPhone y iPad</div>
+        <div class="hero-badge" data-hero>Disponible para iPhone, iPad y Android</div>
         <h1 data-hero style="--d:.08">Tu bitácora de vuelo<br><span class="gradient">inteligente</span></h1>
         <p data-hero style="--d:.16">Registra tus vuelos, importa tu roster, visualiza estadísticas y sincroniza todo en la nube. Diseñada para pilotos y sobrecargos.</p>
-        <a href="https://apps.apple.com/mx/app/rosterlog/id6761634082" class="hero-cta" data-hero style="--d:.24" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-            Descargar en App Store
-        </a>
-        <p class="hero-sub" data-hero style="--d:.32">1 semana gratis de prueba &middot; Requiere iOS 18 o superior</p>
+        <div class="hero-ctas" data-hero style="--d:.24">
+            <a href="https://apps.apple.com/mx/app/rosterlog/id6761634082" class="hero-cta" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+                Descargar en App Store
+            </a>
+            <a href="https://play.google.com/store/apps/details?id=app.rosterlog.android" class="hero-cta" target="_blank" rel="noopener">Descargar para Android</a>
+        </div>
+        <p class="hero-sub" data-hero style="--d:.32">1 semana gratis de prueba &middot; Requiere iOS 18 o Android 8 en adelante</p>
 
         <div class="hero-proof" data-hero style="--d:.38">
             <span class="proof-pill">&#128747; Pilotos</span>
@@ -785,7 +789,7 @@
                 <span class="pc-tag">PILOTO</span>
                 <h3>Piloto</h3>
                 <div class="price">$199 <small>MXN / mes</small></div>
-                <div class="pc-hint">O $1,799 MXN al año. Incluye 1 semana gratis.</div>
+                <div class="pc-hint">O $1,999 MXN al año. Incluye 1 semana gratis.</div>
                 <ul>
                     <li>Importa tu rol desde PDF en segundos</li>
                     <li>Extras y viáticos automáticos (CCT vigente)</li>
@@ -797,8 +801,8 @@
             </div>
             <div class="price-card">
                 <h3>Sobrecargo</h3>
-                <div class="price">$99 <small>MXN / mes</small></div>
-                <div class="pc-hint">O $899 MXN al año. Incluye 1 semana gratis.</div>
+                <div class="price">$149 <small>MXN / mes</small></div>
+                <div class="pc-hint">O $1,499 MXN al año. Incluye 1 semana gratis.</div>
                 <ul>
                     <li>Importa tu rol desde PDF en segundos</li>
                     <li>Estadísticas y reportes</li>
@@ -808,7 +812,7 @@
             </div>
         </div>
         <p style="text-align:center; margin-top:24px; font-size:13px; color:var(--text-secondary);">
-            Precios en pesos mexicanos. Cobro automático al terminar la prueba. Cancela en cualquier momento desde Ajustes iOS.
+            Precios en pesos mexicanos. Cobro automático al terminar la prueba. Cancela en cualquier momento desde Ajustes de iOS o Google Play.
         </p>
     </div>
 </section>
@@ -822,7 +826,7 @@
         <div class="faq-list" data-stagger>
             <details>
                 <summary>¿Cuánto cuesta y hay prueba gratis?</summary>
-                <p>Sí: 1 semana gratis para probar todas las funciones. Después, $199 MXN al mes o $1,799 al año si eres piloto; $99 al mes o $899 al año si eres sobrecargo. Cancela antes de que termine la prueba si no quieres continuar.</p>
+                <p>Sí: 1 semana gratis para probar todas las funciones. Después, $199 MXN al mes o $1,999 al año si eres piloto; $149 al mes o $1,499 al año si eres sobrecargo. Cancela antes de que termine la prueba si no quieres continuar.</p>
             </details>
             <details>
                 <summary>¿Funciona sin internet?</summary>
@@ -842,11 +846,11 @@
             </details>
             <details>
                 <summary>¿Puedo cancelar cuando quiera?</summary>
-                <p>Sí. Desde Ajustes iOS → Apple ID → Suscripciones, o desde <a href="billing.html">esta página</a> si compraste vía web. Sin preguntas, sin penalizaciones.</p>
+                <p>Sí. Desde Ajustes iOS → Apple ID → Suscripciones, en Google Play → Pagos y suscripciones si compraste en Android, o desde <a href="billing.html">esta página</a> si compraste vía web. Sin preguntas, sin penalizaciones.</p>
             </details>
             <details>
                 <summary>¿Funciona en iPad?</summary>
-                <p>Sí. La misma app corre en iPhone y iPad con interfaz adaptada. Requiere iOS / iPadOS 17 o posterior.</p>
+                <p>Sí. La misma app corre en iPhone y iPad con interfaz adaptada. Requiere iOS / iPadOS 18 o posterior. También hay app para Android, en Google Play.</p>
             </details>
             <details>
                 <summary>¿Puedo usar RosterLog si vuelo para otra aerolínea?</summary>

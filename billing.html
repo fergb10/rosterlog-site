@@ -471,7 +471,7 @@
     <div class="container">
         <div class="page-header">
             <h1>Suscripción Pro</h1>
-            <p>Pago seguro con Stripe. También puedes suscribirte desde la app en iPhone o iPad.</p>
+            <p>Pago seguro con Stripe. También puedes suscribirte desde la app en iPhone, iPad o Android.</p>
         </div>
 
         <div id="flash" class="flash" style="display:none"></div>
@@ -529,7 +529,7 @@
                 </button>
 
                 <p class="create-account-hint">
-                    ¿Primera vez? <a href="https://apps.apple.com/mx/app/rosterlog/id6761634082" id="createAccountLink">Descarga la app</a>
+                    ¿Primera vez? <a href="/app" id="createAccountLink">Descarga la app</a>
                 </p>
 
                 <div id="authErr" class="err" style="display:none;margin-top:16px"></div>
@@ -615,11 +615,12 @@
                 <div id="needsAppBlock" class="needs-app" style="display:none">
                     <div class="needs-app-icon">📱</div>
                     <h2>Descarga la app primero</h2>
-                    <p>Para suscribirte, primero crea tu cuenta y completa tu perfil desde la app en iPhone o iPad. Después regresa aquí para suscribirte desde web si lo prefieres.</p>
+                    <p>Para suscribirte, primero crea tu cuenta y completa tu perfil desde la app en iPhone, iPad o Android. Después regresa aquí para suscribirte desde web si lo prefieres.</p>
                     <a href="https://apps.apple.com/mx/app/rosterlog/id6761634082" target="_blank" rel="noopener" class="btn block" style="background:#000;margin-top:12px">
                         <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
                         Descargar en App Store
                     </a>
+                    <a href="https://play.google.com/store/apps/details?id=app.rosterlog.android" target="_blank" rel="noopener" class="btn block" style="background:#000;margin-top:12px">Descargar para Android</a>
                     <p class="needs-app-hint">
                         ¿Ya tienes la app? Asegúrate de iniciar sesión aquí con el <strong>mismo método</strong> que usaste en la app (Apple, Google o correo).
                     </p>
@@ -761,7 +762,7 @@
         switch ((store || "").toUpperCase()) {
             case "APP_STORE":     return "App Store";
             case "MAC_APP_STORE": return "Mac App Store";
-            case "PLAY_STORE":    return "Play Store";
+            case "PLAY_STORE":    return "Google Play";
             case "STRIPE":        return "Stripe";
             case "PROMOTIONAL":   return "Promocional";
             default:              return store || "—";
@@ -776,7 +777,8 @@
 
         // product_id puede venir en diferentes keys según la versión de la Extension
         const productId = sub.product_identifier || sub.product_id || "";
-        const isPromo = (sub.store || "").toUpperCase() === "PROMOTIONAL" || !productId;
+        const isPromo = (sub.store || "").toUpperCase() === "PROMOTIONAL" ||
+            (!productId && (sub.store || "").toUpperCase() !== "PLAY_STORE");
 
         // Prioridad: product_name (escrito por resyncCustomClaimsFromRC con
         // lookup autoritativo a Stripe) → PRODUCT_INFO hardcodeado →
@@ -809,7 +811,7 @@
         }
 
         const info = buildInfoFromDoc(sub)
-            || PRODUCT_INFO[productId]
+            || PRODUCT_INFO[productId.split(":")[0]]   // Play agrega ":basePlan"
             || inferFromAmount(sub)
             || (isPromo
                 ? { name: "Pro — Acceso de cortesía", period: null, store: "Promocional" }
@@ -926,8 +928,10 @@
         // un grant promocional, mostrar mensaje distinto y ocultar el botón.
         const storeUp = (sub.store || "").toUpperCase();
         const isStripe = storeUp === "STRIPE" || productId.startsWith("price_");
-        const isAppStore = storeUp === "APP_STORE" || storeUp === "MAC_APP_STORE" || productId.startsWith("com.rosterlog.");
-        const isPromoFlow = storeUp === "PROMOTIONAL" || (!isStripe && !isAppStore);
+        // Play usa los mismos ids com.rosterlog.* que App Store: manda la tienda.
+        const isPlayStore = storeUp === "PLAY_STORE";
+        const isAppStore = !isPlayStore && (storeUp === "APP_STORE" || storeUp === "MAC_APP_STORE" || productId.startsWith("com.rosterlog."));
+        const isPromoFlow = storeUp === "PROMOTIONAL" || (!isStripe && !isAppStore && !isPlayStore);
 
         const resumeBtn = document.getElementById("resumeSub");
         if (isStripe) {
@@ -938,6 +942,10 @@
             // cancel_at_period_end. Llama Cloud Function que pone
             // cancel_at_period_end=false sin abrir el portal de Stripe.
             resumeBtn.style.display = canceled ? "" : "none";
+        } else if (isPlayStore) {
+            openPortal.style.display = "none";
+            resumeBtn.style.display = "none";
+            manageHint.innerHTML = 'Compraste esta suscripción en Google Play. Gestiónala en <a href="https://play.google.com/store/account/subscriptions?package=app.rosterlog.android" style="color:var(--accent)">Google Play → Suscripciones</a>.';
         } else if (isAppStore) {
             openPortal.style.display = "none";
             resumeBtn.style.display = "none";
@@ -997,6 +1005,7 @@
     // Estado de tier seleccionado
     let currentTier = "pilot";
     let currentUid = null;
+    let currentUser = null;
     let subUnsub = null;
 
     function updatePriceUI() {
@@ -1040,7 +1049,7 @@
 
     // Helper: si el popup creó una cuenta NUEVA, la borramos y deslogueamos.
     // Razón: billing.html es solo para gestionar suscripciones existentes.
-    // Las cuentas se crean ÚNICAMENTE desde la app iOS (donde hay onboarding
+    // Las cuentas se crean ÚNICAMENTE desde la app (donde hay onboarding
     // obligatorio con perfil: aerolínea, puesto, base, etc.). Permitir signup
     // aquí deja cuentas huérfanas en Firebase Auth sin doc /users/{uid},
     // lo que rompe suposiciones del backend y de las security rules.
@@ -1194,6 +1203,7 @@
     // Auth state
     onAuthStateChanged(auth, async (user) => {
         loading.style.display = "none";
+        currentUser = user;
         if (!user) {
             signedOut.style.display = "block";
             signedIn.style.display = "none";
@@ -1202,26 +1212,18 @@
             return;
         }
 
-        // Guardrail: billing.html requiere cuenta creada desde la app iOS
+        // Guardrail: billing.html requiere cuenta creada desde la app
         // (con onboarding completado → doc /users/{uid} en Firestore).
-        // Si el uid existe en Auth pero NO tiene doc en Firestore, es una
-        // cuenta fantasma (creada por signInWithPopup con email nuevo o
-        // residuo de versión anterior de billing). La cerramos y mostramos
-        // mensaje guiando a descargar la app.
+        // Sin doc solo se cierra la sesión: puede ser una cuenta real a medio
+        // registrar, así que aquí NUNCA se borra. La cuenta que esta página
+        // acaba de crear la borra rejectIfNewUser (isNewUser).
         //
-        // Hacemos UN solo getDoc — antes había 2 lecturas seguidas (existencia
-        // + position). Ambas se sirven con un solo read de Firestore.
+        // Hacemos UN solo getDoc: sirve para existencia y position.
         let userSnap = null;
         try {
             userSnap = await getDoc(doc(db, "users", user.uid));
             if (!userSnap.exists()) {
-                // Intentamos borrar el user de Auth para que no quede huérfano.
-                // deleteUser requiere sesión reciente; si falla, al menos signOut.
-                try {
-                    await deleteUser(user);
-                } catch (e) {
-                    await signOut(auth);
-                }
+                await signOut(auth);
                 signedOut.style.display = "block";
                 signedIn.style.display = "none";
                 authErr.textContent = "No encontramos tu cuenta en RosterLog. Primero descarga la app, completa el onboarding (perfil + aerolínea + puesto), y luego regresa aquí para gestionar tu suscripción.";

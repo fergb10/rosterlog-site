@@ -23,6 +23,7 @@
         p { font-size: 15px; color: #666; margin-bottom: 20px; }
         .btn { display: inline-block; background: #007aff; color: #fff; text-decoration: none; padding: 14px 32px; border-radius: 12px; font-size: 17px; font-weight: 600; }
         .btn:hover { background: #0056cc; }
+        #dl-ios + #dl-android { margin-top: 12px; }
         .btn.secondary { background: transparent; color: #007aff; border: 1px solid #007aff; margin-top: 12px; }
         .btn.secondary:hover { background: #f0f7ff; }
         .note { font-size: 13px; color: #999; margin-top: 16px; }
@@ -31,6 +32,11 @@
         const params = new URLSearchParams(window.location.search);
         const code = params.get('code') || '';
         document.addEventListener('DOMContentLoaded', function() {
+            // Un solo botón según el teléfono; en computadora se quedan los dos.
+            const ua = navigator.userAgent;
+            const esIOS = /iPhone|iPad|iPod/.test(ua) || (ua.includes('Mac') && 'ontouchend' in document);
+            if (/Android/.test(ua)) document.getElementById('dl-ios').remove();
+            else if (esIOS) document.getElementById('dl-android').remove();
             if (code) {
                 document.getElementById('code').textContent = code;
                 const meta = document.querySelector('meta[name="apple-itunes-app"]');
@@ -51,7 +57,8 @@
         <h1>Te invitaron a RosterLog</h1>
         <p>Usa este código para ver el calendario de vuelos de tu tripulante.</p>
         <div class="code" id="code">--------</div>
-        <a class="btn" href="https://apps.apple.com/mx/app/rosterlog/id6761634082">Descargar RosterLog</a>
+        <a class="btn" id="dl-ios" href="https://apps.apple.com/mx/app/rosterlog/id6761634082">Descargar RosterLog</a>
+        <a class="btn" id="dl-android" href="https://play.google.com/store/apps/details?id=app.rosterlog.android">Descargar para Android</a>
         <a class="btn secondary" id="open-app" href="rosterlog://invite">Ya tengo la app — abrir</a>
         <p class="note">Si ya tienes la app, toca "Abrir" y se ingresará el código automáticamente.</p>
     </div>
